@@ -19,6 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314161a'/><rect x='8' y='8' width='16' height='16' rx='3' fill='%23d4ff3a'/></svg>">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/val-hero.webp" as="image" fetchpriority="high">
 <script>
   (function () {
     try {
@@ -73,6 +74,9 @@
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16 8M9 8h7v7"/></symbol>
   <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -95,7 +99,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true" class="theme__sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true" class="theme__moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
     </button>
-    <a class="btn btn--primary btn--sm" href="#contact">Send me a DM</a>
+    <a class="btn btn--primary btn--sm btn--dm bar__cta" href="https://ig.me/m/bigvalbuilds" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span class="bar__cta-l">Send me a&nbsp;</span>DM</a>
     <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
       <span class="sr">Menu</span><span class="bar__burger" aria-hidden="true"></span>
     </button>
@@ -126,7 +130,7 @@
 <section class="hero" id="top" data-sc-act="pin" data-sc-span="1.7">
   <div data-sc-stage class="hero__stage">
     <div class="hero__far" aria-hidden="true">
-      <img src="assets/img/val-laptop.webp" alt="" width="960" height="1280">
+      <img src="assets/img/val-laptop-far.webp" alt="" width="240" height="320">
     </div>
     <h1 class="hero__title">
       <span class="hero__name" translate="no" aria-hidden="true">BIG<span class="hero__gap"> </span>VAL</span>
@@ -139,14 +143,14 @@
     <div class="hero__fx" aria-hidden="true">
       <div class="chip chip--node hero__c1">
         <span class="chip__dot"></span>
-        <div><strong>New order</strong><small>Chat → Sheet → Owner</small></div>
+        <div><strong>New booking</strong><small>Answered automatically</small></div>
         <span class="chip__ok">Done</span>
       </div>
       <figure class="chip chip--shot hero__c2">
-        <img src="assets/img/sakoni-page.webp" alt="" width="1200" height="2857">
+        <img src="assets/img/sakoni-thumb.webp" alt="" width="720" height="540" loading="lazy">
       </figure>
       <figure class="chip chip--reel hero__c3">
-        <img src="assets/reels/reel-2.webp" alt="" width="720" height="1280">
+        <img src="assets/reels/reel-2-chip.webp" alt="" width="200" height="356">
       </figure>
     </div>
     <div class="hero__cta">
@@ -157,46 +161,41 @@
 </section>
 
 <!-- ============================================ ABOUT + SKILLS (moved up) -->
-<section class="about sc-section" id="about" data-sc-act="flow">
+<section class="about sc-section story" id="about" data-sc-act="flow">
+  <span class="thread" data-sc-in aria-hidden="true"></span>
   <div class="sc-wrap about__grid">
     <figure class="about__photo" data-sc-reveal="up" data-sc-reveal-at="0.02 0.3">
       <img src="assets/img/val-about.webp" alt="Valentine Donatus in a white top" width="900" height="1100" loading="lazy">
     </figure>
     <div class="about__copy" data-sc-in data-sc-stagger="70">
       <h2 class="sc-display sc-display--md">Hi, I’m Valentine Donatus. Most people call me Big Val.</h2>
+      <p class="roles" aria-label="What I do"><span>Software engineer</span> <span>Web developer</span> <span>Website builder</span> <span>AI automation builder</span> <span>Data analyst</span> <span>Video editor</span></p>
       <p class="sc-body">I’m a software engineer with a degree in Computer Science. I build websites, web apps and AI automations for businesses, and I’ve edited short-form video for over four years.</p>
       <p class="sc-body">I also spent three years in remote sales and customer support, talking to customers all day. So I build for the people your business actually talks to. The person you message is the person who builds it, and I check every line my AI tools write.</p>
-      <ul class="roles" aria-label="What I do">
-        <li>Software engineer</li><li>Web developer</li><li>Website builder</li><li>AI automation builder</li><li>Data analyst</li><li>Video editor</li>
-      </ul>
     </div>
   </div>
   <div class="sc-wrap skills" id="skills">
-    <h3 class="skills__h" data-sc-in>What I can do for you</h3>
+    <h3 class="skills__h" data-sc-in>Skills and tools</h3>
     <div class="skills__grid" data-sc-in data-sc-stagger="70">
       <article class="skill">
-        <span class="skill__yrs">3+ years</span>
-        <h4>Websites &amp; web apps</h4>
+        <div class="skill__top"><h4>Websites &amp; web apps</h4><span class="skill__yrs">3+ yrs</span></div>
         <p>Business sites, online stores, booking sites, portals and dashboards that load fast and are easy to find on Google.</p>
-        <ul class="tags"><li>React</li><li>JavaScript</li><li>Node.js</li><li>HTML &amp; CSS</li><li>UI/UX design</li><li>APIs</li><li>Databases</li><li>Logins &amp; accounts</li></ul>
+        <ul class="tags"><li>React</li><li>JavaScript</li><li>Node.js</li><li>UI/UX design</li><li>Databases</li></ul>
       </article>
       <article class="skill">
-        <span class="skill__yrs">Workflows &amp; AI agents</span>
-        <h4>AI automations</h4>
+        <div class="skill__top"><h4>AI automations</h4></div>
         <p>Systems that answer messages, book appointments and record orders while you get on with the work.</p>
-        <ul class="tags"><li>n8n</li><li>Make</li><li>AI agents</li><li>Chat &amp; email</li><li>CRMs</li><li>Google Sheets</li><li>AI output review</li></ul>
+        <ul class="tags"><li>n8n</li><li>Make</li><li>AI agents</li><li>Google Sheets</li><li>CRMs</li></ul>
       </article>
       <article class="skill">
-        <span class="skill__yrs">2+ years</span>
-        <h4>Data analysis</h4>
+        <div class="skill__top"><h4>Data analysis</h4><span class="skill__yrs">2+ yrs</span></div>
         <p>Cleaning messy data and analysing it, so the numbers answer a real business question.</p>
-        <ul class="tags"><li>Python</li><li>Excel</li><li>Google Sheets</li><li>Data cleaning</li><li>Rust</li><li>Quality review</li></ul>
+        <ul class="tags"><li>Python</li><li>Excel</li><li>Google Sheets</li><li>Data cleaning</li><li>Rust</li></ul>
       </article>
       <article class="skill">
-        <span class="skill__yrs">4+ years</span>
-        <h4>Short-form video</h4>
+        <div class="skill__top"><h4>Short-form video</h4><span class="skill__yrs">4+ yrs</span></div>
         <p>Reels and TikToks cut so people keep watching, plus captions, hooks and scheduling.</p>
-        <ul class="tags"><li>CapCut</li><li>DaVinci Resolve</li><li>After Effects</li><li>Reels &amp; TikTok</li><li>Captions &amp; hooks</li><li>Buffer</li></ul>
+        <ul class="tags"><li>CapCut</li><li>DaVinci Resolve</li><li>After Effects</li><li>Captions &amp; hooks</li></ul>
       </article>
     </div>
     <p class="skills__also" data-sc-in><b>Also</b><span>Customer support</span><span>Sales outreach</span><span>Social media management</span><span>Team lead on AI projects</span><span>Learning application security</span></p>
@@ -204,67 +203,88 @@
 </section>
 
 <!-- ======================================================== SERVICES -->
-<section class="services sc-section" id="services" data-sc-act="flow">
-  <div class="sc-wrap proof" data-sc-in data-sc-stagger="60">
-    <span class="proof__h">Built so far</span>
-    <a href="#work">An online store, from sketch to storefront</a>
-    <a href="#builds">A job application portal for a recruitment client</a>
-    <a href="#builds">An n8n engine that posted unattended for over a week</a>
-    <a href="#builds">A face-recognition attendance app I led</a>
-  </div>
-  <div class="sc-wrap services__grid">
+<section class="services sc-section story" id="services" data-sc-act="flow">
+  <span class="thread" data-sc-in aria-hidden="true"></span>
+  <div class="sc-wrap">
     <h2 class="services__h sc-display sc-display--md" data-sc-in>Three things,<br>done properly.</h2>
-    <ol class="services__list" data-sc-in data-sc-stagger="70">
-      <li class="svc" data-preview="web">
-        <a href="#work">
-          <span class="svc__title">Websites &amp; web apps</span>
-          <span class="svc__text">Stores, booking sites, portals and dashboards. Fast, easy to find on Google, easy to run.</span>
-        </a>
-      </li>
-      <li class="svc" data-preview="auto">
-        <a href="#automation">
-          <span class="svc__title">AI automations</span>
-          <span class="svc__text">Chat, email and CRM workflows that answer, book and record while you get on with the work.</span>
-        </a>
-      </li>
-      <li class="svc" data-preview="video">
-        <a href="#video">
-          <span class="svc__title">Short-form video</span>
-          <span class="svc__text">Reels and TikToks edited for retention: titles, transitions, montage and sound.</span>
-        </a>
-      </li>
-    </ol>
-    <div class="services__peek" aria-hidden="true">
-      <img class="peek peek--web is-on" src="assets/img/sakoni-page.webp" alt="" loading="lazy" width="1200" height="2857">
-      <svg class="peek peek--auto" viewBox="0 0 320 400">
-        <g class="wire"><path d="M160 70V150M160 190V270M160 310V350"/></g>
-        <g class="node"><rect x="70" y="30" width="180" height="40" rx="8"/><text x="160" y="55">New message</text></g>
-        <g class="node"><rect x="70" y="150" width="180" height="40" rx="8"/><text x="160" y="175">AI reads it</text></g>
-        <g class="node node--on"><rect x="70" y="270" width="180" height="40" rx="8"/><text x="160" y="295">Reply + book</text></g>
-        <circle cx="160" cy="360" r="6"/>
-      </svg>
-      <img class="peek peek--video" src="assets/reels/reel-1.webp" alt="" loading="lazy" width="720" height="1280">
+    <div class="svc-grid" data-sc-in data-sc-stagger="90">
+
+      <article class="card card--web">
+        <div class="card__vis" aria-hidden="true">
+          <div class="mini-web">
+            <div class="mini-web__bar"><i></i><i></i><i></i><span>Sakoni’s Hairs · home</span></div>
+            <img src="assets/img/sakoni-thumb.webp" alt="" width="720" height="540" loading="lazy">
+          </div>
+        </div>
+        <div class="card__glass">
+          <h3 class="card__h">Websites &amp; web apps</h3>
+          <p class="card__p">Stores, booking sites, portals and dashboards. Fast, easy to find on Google, easy to run.</p>
+          <ul class="card__proof" aria-label="Built so far">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>A luxury wig store, from sketch to storefront</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>A job application portal for a recruitment client</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>A face-recognition attendance app I led</li>
+          </ul>
+          <a class="card__go" href="#work">See the store<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+      </article>
+
+      <article class="card card--auto">
+        <div class="card__vis" aria-hidden="true">
+          <svg class="mini-flow" viewBox="0 0 240 300">
+            <g class="wire"><path d="M120 58v38M120 136v38M120 214v38"/></g>
+            <g class="node"><rect x="30" y="20" width="180" height="38" rx="8"/><text x="120" y="44">New message</text></g>
+            <g class="node"><rect x="30" y="98" width="180" height="38" rx="8"/><text x="120" y="122">AI reads it</text></g>
+            <g class="node"><rect x="30" y="176" width="180" height="38" rx="8"/><text x="120" y="200">Check the calendar</text></g>
+            <g class="node node--on"><rect x="30" y="254" width="180" height="38" rx="8"/><text x="120" y="278">Reply + book</text></g>
+          </svg>
+        </div>
+        <div class="card__glass">
+          <h3 class="card__h">AI automations</h3>
+          <p class="card__p">Chat, email and CRM workflows that answer, book and record while you get on with the work.</p>
+          <ul class="card__proof" aria-label="Built so far">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>An n8n engine that posted unattended for over a week</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>A demo bakery that answers, books and logs on its own</li>
+          </ul>
+          <a class="card__go" href="#automation">Watch one run<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+      </article>
+
+      <article class="card card--video">
+        <div class="card__vis" aria-hidden="true">
+          <div class="mini-phone"><img src="assets/reels/reel-1-sm.webp" alt="" width="480" height="853" loading="lazy"><span class="mini-phone__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></span></div>
+        </div>
+        <div class="card__glass">
+          <h3 class="card__h">Short-form video</h3>
+          <p class="card__p">Reels and TikToks edited for retention: titles, transitions, montage and sound.</p>
+          <ul class="card__proof" aria-label="Experience">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Over four years in DaVinci Resolve, CapCut and After Effects</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Recap reels with licensed music, ready to watch below</li>
+          </ul>
+          <a class="card__go" href="#video">Watch the reels<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
 
 <!-- ============================================== SAKONI (the peak) -->
-<section class="case" id="work" data-sc-act="pin" data-sc-span="3.4">
+<section class="case story" id="work" data-sc-act="pin" data-sc-span="3.4">
   <div data-sc-stage class="case__stage">
+    <span class="thread" data-sc-in aria-hidden="true"></span>
     <div class="case__copy">
-      <div class="case__beat" data-sc-cue="0 0.3 0">
-        <p class="kicker">Case study · Online store</p>
+      <div class="case__beat case__beat--title" data-sc-cue="0 0.26 0">
         <h2 class="sc-display sc-display--md">Sakoni’s Hairs. A luxury wig store, from sketch to storefront.</h2>
       </div>
-      <div class="case__beat" data-sc-cue="0.27 0.55">
+      <div class="case__beat" data-sc-cue="0.3 0.52">
         <h3 class="case__h3">A lookbook that sells.</h3>
         <p class="sc-body">Large photography, shop by style, product options and a calm, premium feel on every screen size.</p>
       </div>
-      <div class="case__beat" data-sc-cue="0.52 0.8">
+      <div class="case__beat" data-sc-cue="0.56 0.78">
         <h3 class="case__h3">Everything a store needs.</h3>
         <p class="sc-body">Product pages, bag and checkout, customer accounts, light and dark themes, and an admin panel to run it.</p>
       </div>
-      <div class="case__beat" data-sc-cue="0.77">
+      <div class="case__beat" data-sc-cue="0.82">
         <h3 class="case__h3">Designed and built by me.</h3>
         <ul class="tags" aria-label="Stack">
           <li>React</li><li>TypeScript</li><li>Node.js</li><li>MongoDB</li><li>Tailwind</li><li>Framer Motion</li>
@@ -292,22 +312,23 @@
 </section>
 
 <!-- =========================================================== BUILDS -->
-<section class="builds sc-section" id="builds" data-sc-act="flow">
+<section class="builds sc-section story" id="builds" data-sc-act="flow">
+  <span class="thread" data-sc-in aria-hidden="true"></span>
   <div class="sc-wrap">
     <h2 class="builds__h sc-display sc-display--md" data-sc-in>More things I’ve built.</h2>
   </div>
   <div class="builds__stack">
 
-    <article class="panel">
+    <article class="panel panel--web">
       <div class="panel__copy">
-        <p class="kicker">Web app · Hiring</p>
         <h3 class="panel__h">Job application portal</h3>
-        <p class="sc-body">A multi-step application form for a recruitment client. Applicants fill in their details, upload a CV and get a confirmation email. Every application lands in a database the team can search.</p>
-        <ul class="tags"><li>Next.js 16</li><li>Prisma</li><li>PostgreSQL</li><li>Vercel Blob</li><li>Resend</li></ul>
-        <p class="panel__note">Deployed. Interface recreated here with client details removed.</p>
+        <p class="sc-body">A multi-step application form for a recruitment client. Applicants upload a CV and get a confirmation email, and every application lands in a database the team can search.</p>
+        <p class="panel__result"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Deployed. Interface recreated here with client details removed.</p>
+        <ul class="tags"><li>Next.js</li><li>PostgreSQL</li><li>File uploads</li><li>Email</li></ul>
       </div>
-      <div class="panel__vis" aria-hidden="true">
-        <div class="form-mock">
+      <div class="panel__vis">
+        <span class="panel__tag">Web app · Hiring</span>
+        <div class="form-mock" aria-hidden="true">
           <div class="form-mock__steps"><span class="on">Details</span><span class="on">Experience</span><span class="cur">Upload CV</span><span>Review</span></div>
           <div class="form-mock__bar"><i style="--w:68%"></i></div>
           <p class="form-mock__q">Upload your CV</p>
@@ -322,15 +343,16 @@
       </div>
     </article>
 
-    <article class="panel">
+    <article class="panel panel--auto">
       <div class="panel__copy">
-        <p class="kicker">Automation · Social</p>
         <h3 class="panel__h">X cross-posting engine</h3>
-        <p class="sc-body">An n8n workflow on my own server. It picked up new posts, rewrote the captions and published to two X accounts. It ran unattended for over a week, until the X API’s paid limits stopped it.</p>
-        <ul class="tags"><li>n8n</li><li>Docker</li><li>VPS</li><li>X API</li><li>Telegram</li></ul>
+        <p class="sc-body">An n8n workflow on my own server. It picked up new posts, rewrote the captions and published to two X accounts.</p>
+        <p class="panel__result"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ran unattended for over a week, until the X API’s paid limits stopped it.</p>
+        <ul class="tags"><li>n8n</li><li>Docker</li><li>X API</li><li>Telegram</li></ul>
       </div>
-      <div class="panel__vis" aria-hidden="true">
-        <svg class="flow-mock" viewBox="0 0 520 320">
+      <div class="panel__vis">
+        <span class="panel__tag">Automation · Social</span>
+        <svg class="flow-mock" viewBox="0 0 520 320" aria-hidden="true">
           <g class="wire"><path d="M120 80h80M300 80h80M440 110v60M380 200h-80M200 200h-80M60 230v20"/></g>
           <g class="node"><rect x="20" y="55" width="100" height="50" rx="9"/><text x="70" y="85">Schedule</text></g>
           <g class="node"><rect x="200" y="55" width="100" height="50" rx="9"/><text x="250" y="85">Fetch posts</text></g>
@@ -343,16 +365,17 @@
       </div>
     </article>
 
-    <article class="panel">
+    <article class="panel panel--ai">
       <div class="panel__copy">
-        <p class="kicker">AI · Computer vision</p>
         <h3 class="panel__h">Facely: face-recognition attendance</h3>
-        <p class="sc-body">A team project I led and helped build. A webcam signs people in: the system checks the face is live, matches it against enrolled faces and blocks a second sign-in on the same day.</p>
-        <ul class="tags"><li>React (Vite)</li><li>FastAPI</li><li>MediaPipe</li><li>FaceNet512</li><li>FAISS</li></ul>
-        <a class="link" href="https://github.com/Vazkido/Facely-Attendance-System" rel="noopener">See the code on GitHub <span aria-hidden="true">↗</span></a>
+        <p class="sc-body">A webcam signs people in. The system checks the face is live, matches it against enrolled faces and blocks a second sign-in on the same day.</p>
+        <p class="panel__result"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>A team project I led and helped build.</p>
+        <ul class="tags"><li>React</li><li>FastAPI</li><li>Face recognition</li></ul>
+        <a class="link" href="https://github.com/Vazkido/Facely-Attendance-System" rel="noopener">See the code on GitHub <svg class="ico ico--sm" aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
-      <div class="panel__vis" aria-hidden="true">
-        <div class="scan-mock">
+      <div class="panel__vis">
+        <span class="panel__tag">AI · Computer vision</span>
+        <div class="scan-mock" aria-hidden="true">
           <svg viewBox="0 0 300 300" class="scan-mock__face">
             <path class="scan-mock__frame" d="M40 80V40h40M220 40h40v40M260 220v40h-40M80 260H40v-40"/>
             <g class="scan-mock__pts">
@@ -378,24 +401,28 @@
 </section>
 
 <!-- =================================== LIVE AUTOMATION (signature) -->
-<section class="auto" id="automation" data-sc-act="pin" data-sc-span="3">
+<section class="auto story" id="automation" data-sc-act="pin" data-sc-span="3">
   <div data-sc-stage class="auto__stage">
+    <span class="thread" data-sc-in aria-hidden="true"></span>
     <header class="auto__head">
       <h2 class="sc-display sc-display--md">Watch an automation run.</h2>
       <p class="sc-body">Scroll to play it. A customer asks a question and the business answers, books and records it without anyone picking up a phone. You approve the replies until you trust it, and anything it can’t answer comes to you. <span class="auto__demo">Demo data · fictional bakery</span></p>
     </header>
 
     <div class="auto__board">
+      <div class="auto__track">
       <div class="phone auto__phone">
         <div class="chat">
-          <div class="chat__top"><span class="chat__av">BC</span><div><b>Big Val Cakes</b><small data-auto-status>online</small></div></div>
+          <div class="chat__top"><span class="chat__av">CB</span><div><b>Crumb Bakery</b><small data-auto-status>online</small></div></div>
+          <p class="auto__now" aria-hidden="true"><span class="auto__now-i" data-now-i>1</span><span class="auto__now-t"><b data-now-t>New message</b><small data-now-o>“2-tier cake, Saturday”</small></span></p>
           <div class="chat__body">
             <p class="msg msg--in" data-step="1">Hi! How much is a 2-tier birthday cake for Saturday?<time>10:14</time></p>
             <p class="msg msg--typing" data-step="4" data-until="5"><i></i><i></i><i></i></p>
-            <p class="msg msg--out" data-step="5">Hi Ada! A 2-tier birthday cake starts at $85. Saturday has 2 slots left. Book here: bigvalcakes.shop/book<time>10:14</time></p>
+            <p class="msg msg--out" data-step="5">Hi Ada! A 2-tier birthday cake starts at $85. Saturday has 2 slots left. Book here: crumbbakery.shop/book<time>10:14</time></p>
             <p class="msg msg--in" data-step="7">Perfect, booking now 🎂<time>10:15</time></p>
           </div>
         </div>
+      </div>
       </div>
 
       <ol class="flow" aria-label="Workflow steps">
@@ -425,8 +452,9 @@
 </section>
 
 <!-- ========================================================= CONCEPTS -->
-<section class="concepts" id="concepts" data-sc-act="pan" data-sc-span="3.6">
+<section class="concepts story" id="concepts" data-sc-act="pan" data-sc-span="3.6">
   <div data-sc-stage class="concepts__stage">
+    <span class="thread" data-sc-in aria-hidden="true"></span>
     <div class="concepts__rail" data-sc-pan="0.04">
       <div class="concepts__lead">
         <h2 class="sc-display sc-display--md">Built for different businesses.</h2>
@@ -566,7 +594,8 @@
 </section>
 
 <!-- ============================================================ VIDEO -->
-<section class="video sc-section" id="video" data-sc-act="flow">
+<section class="video sc-section story" id="video" data-sc-act="flow">
+  <span class="thread" data-sc-in aria-hidden="true"></span>
   <div class="sc-wrap video__grid">
     <div class="video__copy" data-sc-in data-sc-stagger="70">
       <h2 class="sc-display sc-display--md">I also edit short-form video.</h2>
@@ -576,7 +605,7 @@
       <div class="phone phone--lg">
         <span class="phone__island" aria-hidden="true"></span>
         <div class="phone__screen">
-          <video class="player" data-player preload="none" playsinline muted poster="assets/reels/reel-1.webp" width="720" height="1280" aria-label="Reel: 2026 Moments recap">
+          <video class="player" data-player preload="none" playsinline muted data-poster="assets/reels/reel-1.webp" width="720" height="1280" aria-label="Reel: 2026 Moments recap">
             <source src="assets/reels/reel-1.mp4" type="video/mp4">
           </video>
         </div>
@@ -592,7 +621,7 @@
           </button>
         </div>
       </div>
-      <p class="video__note">Music is licensed. Tap for sound.</p>
+      <p class="video__note" data-video-note>Music is licensed. Tap for sound.</p>
     </div>
     <ol class="reels" role="list" data-sc-in data-sc-stagger="60">
       <li><button type="button" class="reel is-on" data-reel="1" aria-pressed="true"><b>2026 Moments recap</b><span>Photo-collage title, frame transitions · 40s</span></button></li>
@@ -605,7 +634,8 @@
 </section>
 
 <!-- ========================================================== PROCESS -->
-<section class="process sc-section" id="process" data-sc-act="flow">
+<section class="process sc-section story" id="process" data-sc-act="flow">
+  <span class="thread" data-sc-in aria-hidden="true"></span>
   <div class="sc-wrap">
     <h2 class="sc-display sc-display--md" data-sc-in>How a project runs.</h2>
     <div class="process__line" data-sc-reveal="left" data-sc-reveal-at="0.15 0.55" aria-hidden="true"></div>
@@ -620,7 +650,8 @@
 </section>
 
 <!-- ============================================================== FAQ -->
-<section class="faq sc-section" id="faq" data-sc-act="flow">
+<section class="faq sc-section story" id="faq" data-sc-act="flow">
+  <span class="thread" data-sc-in aria-hidden="true"></span>
   <div class="sc-wrap faq__grid">
     <h2 class="sc-display sc-display--md">Questions people ask.</h2>
     <div class="faq__list">
@@ -639,8 +670,9 @@
 </section>
 
 <!-- ============================================================ CLOSE -->
-<section class="close" id="contact" data-sc-act="pin" data-sc-span="1.1">
+<section class="close story" id="contact" data-sc-act="pin" data-sc-span="1.1">
   <div data-sc-stage class="close__stage">
+    <span class="thread thread--end" data-sc-in aria-hidden="true"></span>
     <div class="close__inner">
       <h2 class="close__h" data-sc-cue="0.02" data-sc-kinetic="words">Got a job that eats your week? Let’s build the fix.</h2>
       <div class="close__actions" data-sc-cue="0.04" data-sc-rise="0">
@@ -673,6 +705,8 @@
 <!-- ============================================ TIMELINE (nav + progress) -->
 <nav class="tl" aria-label="Page timeline" data-tl>
   <span class="tl__tc" data-tl-tc aria-hidden="true">00:00:00:00</span>
+  <span class="tl__now" data-tl-now aria-hidden="true">Intro</span>
+  <span class="tl__fill" data-tl-fill aria-hidden="true"></span>
   <div class="tl__track" data-tl-track>
     <span class="tl__head" data-tl-head aria-hidden="true"></span>
   </div>
@@ -700,7 +734,7 @@
   </div>
 </div>
 
-<script src="scrollcraft.js"></script>
-<script src="js/site.js"></script>
+<script src="scrollcraft.js" defer></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>

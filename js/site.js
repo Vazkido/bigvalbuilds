@@ -37,7 +37,7 @@
   /* ---------------------------------------------------------- theme -- */
   function setTheme(t) {
     doc.setAttribute('data-theme', t);
-    try { localStorage.setItem('bv-theme', t); } catch (e) {}
+    try { localStorage.setItem('bv-theme2', t); } catch (e) {}
     var b = $('[data-theme-toggle]');
     if (b) b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     var s = $('[data-theme-switch]');
@@ -68,8 +68,32 @@
   var status = $('[data-auto-status]', auto);
   var track = $('.auto__track', auto), phoneEl = $('.auto__phone', auto);
   var nowEl = $('.auto__now', auto), nowI = $('[data-now-i]', auto), nowT = $('[data-now-t]', auto), nowO = $('[data-now-o]', auto);
-  // step n turns on at cutoffs[n-1]; on a phone the first message is already there
-  var cutoffs = flowed ? [0, 0.13, 0.27, 0.41, 0.56, 0.71, 0.88] : [0.05, 0.17, 0.29, 0.41, 0.55, 0.69, 0.83];
+  // step n turns on at cutoffs[n-1]; on a phone the first message is already there.
+  // After step 7 the act holds, then the leads sheet zooms to fill the screen (Val, 22 Dec).
+  var cutoffs = flowed ? [0, 0.07, 0.14, 0.21, 0.28, 0.35, 0.43] : [0.03, 0.1, 0.17, 0.24, 0.31, 0.38, 0.47];
+  var zoomAt = flowed ? [0.52, 0.66] : [0.56, 0.7];
+  var sheet = $('.sheet', auto), dim = $('.auto__dim', auto), autoStage = $('.auto__stage', auto), zoomSheet = null, sheetBox = null;
+  if (flowed && sheet && phoneEl) {
+    // on a phone the sheet slides up inside the phone, like the owner opening it from the alert
+    zoomSheet = sheet.cloneNode(true);
+    zoomSheet.classList.add('sheet--zoom');
+    zoomSheet.removeAttribute('role'); zoomSheet.setAttribute('aria-hidden', 'true');
+    var zt = $('.toast', zoomSheet); if (zt) zt.remove();
+    var zn = $('.sheet__new', zoomSheet); zn.classList.add('is-on'); zn.removeAttribute('data-step');
+    // the full-screen sheet shows the week so far, so the new row lands among real-looking history
+    var older = [['Mia', 'Brownies ×6', 'Thu 18', '$18'], ['Sam', 'Cupcakes ×24', 'Thu 18', '$68'], ['Zoe', 'Birthday cake', 'Fri 19', '$65'], ['Ivy', 'Tart, large', 'Fri 19', '$32']];
+    var zb = $('tbody', zoomSheet), zfirst = zb.children[1];
+    older.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="sheet__rn"></td><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td><span class="st st--ok">Paid</span></td>';
+      zb.insertBefore(tr, zfirst);
+    });
+    Array.prototype.forEach.call(zb.children, function (tr, i) { tr.firstElementChild.textContent = i + 1; });
+    var note = document.createElement('p'); note.className = 'sheet__zoomnote'; note.textContent = 'Every chat becomes a row: name, order, date, total and status. Nobody types it in.';
+    $('.sheet__tabs', zoomSheet).before(note);
+    phoneEl.appendChild(zoomSheet);
+  }
+  var autoSt = $$('[data-auto-st]');
   var lastStep = -1;
   function stepAt(p) { var n = 0; for (var i = 0; i < cutoffs.length; i++) if (p >= cutoffs[i]) n = i + 1; return n; }
   function renderAuto(n) {
@@ -80,6 +104,8 @@
     });
     nodes.forEach(function (el) { el.classList.toggle('is-cur', +el.dataset.step === Math.min(n, 6)); });
     if (status) status.textContent = n === 4 ? 'typing…' : 'online';
+    // the customer books at step 7: the quote in the sheet becomes a booking
+    autoSt.forEach(function (el) { el.textContent = n >= 7 ? 'Booked' : 'Quoted'; el.classList.toggle('st--ok', n >= 7); el.classList.toggle('st--wait', n < 7); });
     // the banner inside the phone names the step that just ran
     if (nowEl && flowed) {
       var k = Math.min(Math.max(n, 1), 6), node = nodes[k - 1];
@@ -88,6 +114,26 @@
       nowO.textContent = n >= 7 ? 'The owner never picked up the phone' : $('.flow__out', node).textContent;
       if (!reduce) { nowEl.classList.remove('is-new'); void nowEl.offsetWidth; nowEl.classList.add('is-new'); }
     }
+  }
+  function smooth(z) { z = Math.min(Math.max(z, 0), 1); return z * z * (3 - 2 * z); }
+  // desktop: where the sheet must travel to sit centred and large on the pinned stage
+  function layoutSheet() {
+    if (flowed || !sheet || !autoStage) return;
+    sheet.style.transform = '';
+    var r = sheet.getBoundingClientRect(), st = autoStage.getBoundingClientRect();
+    var bh = bar.offsetHeight + 24, endH = 96, availH = st.height - bh - endH - 24, availW = st.width * 0.82;
+    var sc = Math.min(availW / r.width, availH / r.height, 2.6);
+    sheetBox = { s: sc, tx: st.width / 2 - (r.left - st.left + r.width / 2), ty: bh + availH / 2 - (r.top - st.top + r.height / 2) };
+  }
+  var lastZ = -1;
+  function renderZoom(z) {
+    var e = smooth(z);
+    if (Math.abs(e - lastZ) < 0.001) return; lastZ = e;
+    if (zoomSheet) { zoomSheet.style.setProperty('--z', e.toFixed(4)); return; }
+    if (!sheetBox) return;
+    sheet.style.transform = e ? 'translate(' + (sheetBox.tx * e).toFixed(1) + 'px,' + (sheetBox.ty * e).toFixed(1) + 'px) scale(' + (1 + (sheetBox.s - 1) * e).toFixed(4) + ')' : '';
+    dim.style.opacity = (e * 0.9).toFixed(3);
+    auto.classList.toggle('is-zoom', e > 0.002);
   }
   var trackTop = 0, trackTravel = 1, stickTop = 0;
   function layoutTrack() {
@@ -101,8 +147,22 @@
   /* ------------------------------- case study on a phone: the wipe --
      The pinned act drives the blueprint-to-real wipe on desktop. When it flows,
      the laptop's own trip up the screen drives it instead. */
-  var caseStage = $('#work .case__stage'), laptop = $('#work .laptop'), lapTop = 0;
-  function layoutCase() { if (flowed && laptop) lapTop = laptop.getBoundingClientRect().top + scrollY; }
+  // On a phone the device sticks under the header while the three beats scroll up beneath it,
+  // and that sticky stretch plays the same timeline as the desktop pin: tilt, wipe, scroll.
+  var caseStage = $('#work .case__stage'), caseDev = $('#work .case__device'), casePin = null, caseA = 0, caseB = 1;
+  if (flowed && caseDev) {
+    casePin = document.createElement('i'); casePin.className = 'case__pin'; casePin.setAttribute('aria-hidden', 'true');
+    caseDev.parentNode.insertBefore(casePin, caseDev);
+  }
+  function layoutCase() {
+    if (!casePin) return;
+    var stick = parseFloat(getComputedStyle(caseDev).top) || 0;
+    var padB = parseFloat(getComputedStyle(caseStage).paddingBottom) || 0;
+    var start = casePin.getBoundingClientRect().top + scrollY - stick;
+    var end = caseStage.getBoundingClientRect().bottom + scrollY - padB - caseDev.offsetHeight - stick;
+    caseA = start - vh * 0.4;               // begin flattening while it rises into place
+    caseB = start + (end - start) * 0.86;   // finish a little before it lets go
+  }
 
   /* ------------------------------------------------------ timeline -- */
   var clipsDef = [
@@ -128,7 +188,7 @@
     clips.forEach(function (c) { c.top = c.sec.offsetTop; c.btn.style.flex = String(Math.max(c.sec.offsetHeight / total, 0.02)); });
     trackW = tlTrack.clientWidth;
     var hero = $('#top'); heroEnd = hero.offsetTop + hero.offsetHeight - vh * 1.05;
-    layoutTrack(); layoutCase();
+    layoutTrack(); layoutCase(); layoutSheet(); lastZ = -1;
   }
   var RUNTIME = 180; // a three-minute "cut"
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -173,18 +233,10 @@
       askEl.classList.toggle('is-on', askOpen || y > vh * 0.85);
     }
     renderTimeline(y);
-    if (flowed && laptop) {
-      var lp = Math.min(Math.max((y + vh * 0.92 - lapTop) / (vh * 0.75), 0), 1);
-      // reuse the desktop formulas: tilt settles by .22, the wipe runs .2 to .5
-      caseStage.style.setProperty('--p', (lp * 0.52).toFixed(4));
-    }
+    if (casePin) caseStage.style.setProperty('--p', reduce ? 1 : Math.min(Math.max((y - caseA) / Math.max(caseB - caseA, 1), 0), 1).toFixed(4));
     if (reduce) { renderAuto(7); return; }
-    if (flowed) {
-      renderAuto(stepAt(Math.min(Math.max((y + stickTop - trackTop) / trackTravel, 0), 1)));
-    } else {
-      var p = parseFloat(auto.style.getPropertyValue('--sc-p'));
-      if (!isNaN(p)) renderAuto(stepAt(p));
-    }
+    var ap = flowed ? Math.min(Math.max((y + stickTop - trackTop) / trackTravel, 0), 1) : parseFloat(auto.style.getPropertyValue('--sc-p'));
+    if (!isNaN(ap)) { renderAuto(stepAt(ap)); renderZoom((ap - zoomAt[0]) / (zoomAt[1] - zoomAt[0])); }
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', req, { passive: true });
@@ -193,6 +245,88 @@
   layout(); renderAuto(reduce ? 7 : 0); req();
   // the engine writes --sc-p on its own frame; poll once more after it settles
   setTimeout(function () { layout(); req(); }, 160);
+
+  /* ----------------------------------------------- live build mocks --
+     The three build panels run on their own while they are on screen:
+     the upload completes, a packet runs the X workflow, the scanner sweeps. */
+  var lives = [], liveRaf = 0;
+  function addLive(el, step) { if (el) { var L = { el: el, step: step, on: false, t0: 0, s: {} }; el._live = L; lives.push(L); } }
+  function liveFrame(now) {
+    liveRaf = 0; var any = false;
+    lives.forEach(function (L) { if (L.on) { any = true; if (!L.t0) L.t0 = now; L.step(now - L.t0, L); } else L.t0 = 0; });
+    if (any) liveRaf = requestAnimationFrame(liveFrame);
+  }
+  function clock(min) { var h = 9 + Math.floor(min / 60), m = min % 60; return pad(h) + ':' + pad(m); }
+
+  var fm = $('[data-live="form"]');
+  if (fm) {
+    var fmBar = $('.form-mock__bar i', fm), fmProg = $('.form-mock__prog b', fm), fmPct = $('[data-fm-pct]', fm), fmCv = $('[data-fm-cv]', fm), fmRv = $('[data-fm-rv]', fm);
+    addLive(fm, function (t, L) {
+      var P = 1500, k = Math.floor(t / P) % 5, f = (t % P) / P;
+      if (k !== L.s.k) {
+        L.s.k = k; fm.dataset.state = k;
+        fmCv.className = k >= 4 ? 'on' : 'cur'; fmRv.className = k >= 4 ? 'cur' : '';
+        fmBar.style.setProperty('--f', [0.5, 0.56, 0.68, 0.68, 1][k]);
+        if (k !== 1) fmPct.textContent = 'Uploaded';
+      }
+      if (k === 1) { fmProg.style.setProperty('--up', f.toFixed(3)); fmPct.textContent = Math.round(f * 100) + '%'; }
+    });
+  }
+
+  var fl = $('[data-live="flow"]');
+  if (fl) {
+    var flNodes = $$('.node', fl), pkt = $('.flow-mock__packet', fl), flA = $('[data-fl-a]', fl), flB = $('[data-fl-b]', fl), flN = $('[data-fl-n]', fl);
+    var PTS = [[70, 80], [250, 80], [440, 80], [440, 200], [250, 200], [70, 200]], DW = 520, TR = 560, CYC = 6 * (DW + TR) + 300;
+    addLive(fl, function (t, L) {
+      var c = Math.floor(t / CYC), u = t % CYC, i = Math.min(Math.floor(u / (DW + TR)), 5), w = u - i * (DW + TR), x = PTS[i][0], yy = PTS[i][1], act = i;
+      if (i < 5 && w > DW) {
+        var f = (w - DW) / TR; f = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+        x += (PTS[i + 1][0] - PTS[i][0]) * f; yy += (PTS[i + 1][1] - PTS[i][1]) * f; act = -1;
+      }
+      pkt.setAttribute('cx', x.toFixed(1)); pkt.setAttribute('cy', yy.toFixed(1));
+      if (act !== L.s.a) {
+        L.s.a = act;
+        flNodes.forEach(function (n, j) { n.classList.toggle('node--on', j === act); });
+        var min = c * 15;
+        if (act === 1) flA.textContent = clock(min) + '  fetched 3 posts';
+        if (act === 4) flB.textContent = clock(min + 1) + '  posted to @account_a · @account_b';
+        if (act === 5) flN.textContent = 'posts today: ' + (6 + 2 * (c + 1));
+      }
+    });
+  }
+
+  var sc = $('[data-live="scan"]');
+  if (sc) {
+    var scLine = $('.scan-mock__line', sc), scBand = $('.scan-mock__band', sc);
+    var scPts = $$('.scan-mock__pts circle', sc).map(function (c) { return [c, +c.getAttribute('cy')]; });
+    var scLogs = $$('[data-fc-l]'), scVals = scLogs.map(function (l) { return $('[data-fc-v]', l); });
+    var SWEEP = 2400, CHECK = SWEEP * 4;
+    var busy = ['Checking…', 'Matching…', 'Checking in…'];
+    addLive(sc, function (t, L) {
+      var yy = 150 - 108 * Math.cos(Math.PI * t / SWEEP);
+      scLine.setAttribute('y1', yy.toFixed(1)); scLine.setAttribute('y2', yy.toFixed(1)); scBand.setAttribute('y', (yy - 24).toFixed(1));
+      scPts.forEach(function (pp) { pp[0].classList.toggle('hit', Math.abs(pp[1] - yy) < 13); });
+      var c = Math.floor(t / CHECK), ph = Math.floor((t % CHECK) / CHECK * 4);
+      if (ph !== L.s.ph) {
+        L.s.ph = ph;
+        var done = ['Passed', 'Enrolled member', 'Checked in ' + clock(2 + c)];
+        scLogs.forEach(function (li, j) {
+          var isDone = j < ph, isBusy = j === ph;
+          li.classList.toggle('is-done', isDone); li.classList.toggle('is-busy', isBusy);
+          scVals[j].textContent = isDone ? done[j] : isBusy ? busy[j] : 'Waiting';
+        });
+      }
+    });
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    var lio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var L = e.target._live; L.on = e.isIntersecting; L.el.classList.toggle('is-live', L.on);
+        if (L.on && !liveRaf) liveRaf = requestAnimationFrame(liveFrame);
+      });
+    }, { threshold: 0.2 });
+    lives.forEach(function (L) { lio.observe(L.el); });
+  }
 
   /* ------------------------------------------------------- reels -- */
   var pickedAt = 0, player = $('[data-player]'), wrap = player.closest('.phone'), progress = $('[data-progress]');
@@ -262,4 +396,12 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; askBtn.setAttribute('aria-expanded', 'false'); askBtn.focus(); } });
   $('a', panel).addEventListener('click', function () { panel.hidden = true; askBtn.setAttribute('aria-expanded', 'false'); });
+  $('[data-ask-close]', panel).addEventListener('click', function () { panel.hidden = true; askBtn.setAttribute('aria-expanded', 'false'); askBtn.focus(); });
+
+  /* spotlight marks light up as they scroll in */
+  var hls = $$('mark.hl');
+  if ('IntersectionObserver' in window) {
+    var hio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-lit'); hio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -18% 0px' });
+    hls.forEach(function (m) { hio.observe(m); });
+  } else hls.forEach(function (m) { m.classList.add('is-lit'); });
 })();

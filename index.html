@@ -23,7 +23,7 @@
 <script>
   (function () {
     try {
-      var t = localStorage.getItem('bv-theme');
+      var t = localStorage.getItem('bv-theme2');
       if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
     document.documentElement.classList.add('js');
@@ -135,7 +135,7 @@
     <h1 class="hero__title">
       <span class="hero__name" translate="no" aria-hidden="true">BIG<span class="hero__gap"> </span>VAL</span>
       <span class="sr">Big Val</span>
-      <span class="hero__line">builds websites that bring customers in, and automations that answer them.</span>
+      <span class="hero__line">builds websites that <mark class="hl">bring customers in</mark>, and automations that answer them.</span>
     </h1>
     <picture class="hero__val">
       <img src="assets/img/val-hero.webp" alt="Valentine Donatus, Big Val, in a navy suit" width="1100" height="1032" fetchpriority="high">
@@ -171,7 +171,7 @@
       <h2 class="sc-display sc-display--md">Hi, I’m Valentine Donatus. Most people call me Big Val.</h2>
       <p class="roles" aria-label="What I do"><span>Software engineer</span> <span>Web developer</span> <span>Website builder</span> <span>AI automation builder</span> <span>Data analyst</span> <span>Video editor</span></p>
       <p class="sc-body">I’m a software engineer with a degree in Computer Science. I build websites, web apps and AI automations for businesses, and I’ve edited short-form video for over four years.</p>
-      <p class="sc-body">I also spent three years in remote sales and customer support, talking to customers all day. So I build for the people your business actually talks to. The person you message is the person who builds it, and I check every line my AI tools write.</p>
+      <p class="sc-body">I also spent three years in remote sales and customer support, talking to customers all day. <mark class="hl">So I build for the people your business actually talks to.</mark> The person you message is the person who builds it, and I check every line my AI tools write.</p>
     </div>
   </div>
   <div class="sc-wrap skills" id="skills">
@@ -285,7 +285,7 @@
         <p class="sc-body">Product pages, bag and checkout, customer accounts, light and dark themes, and an admin panel to run it.</p>
       </div>
       <div class="case__beat" data-sc-cue="0.82">
-        <h3 class="case__h3">Designed and built by me.</h3>
+        <h3 class="case__h3"><mark class="hl">Designed and built by me</mark>.</h3>
         <ul class="tags" aria-label="Stack">
           <li>React</li><li>TypeScript</li><li>Node.js</li><li>MongoDB</li><li>Tailwind</li><li>Framer Motion</li>
         </ul>
@@ -328,17 +328,18 @@
       </div>
       <div class="panel__vis">
         <span class="panel__tag">Web app · Hiring</span>
-        <div class="form-mock" aria-hidden="true">
-          <div class="form-mock__steps"><span class="on">Details</span><span class="on">Experience</span><span class="cur">Upload CV</span><span>Review</span></div>
+        <div class="form-mock" data-live="form" data-state="3" aria-hidden="true">
+          <div class="form-mock__steps"><span class="on">Details</span><span class="on">Experience</span><span class="cur" data-fm-cv>Upload CV</span><span data-fm-rv>Review</span></div>
           <div class="form-mock__bar"><i style="--w:68%"></i></div>
           <p class="form-mock__q">Upload your CV</p>
           <div class="form-mock__drop">
             <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-            <span><b>Amara_Okafor_CV.pdf</b> · 214 KB</span><em>Uploaded</em>
+            <span class="form-mock__file"><b>Amara_Okafor_CV.pdf</b> · 214 KB<i class="form-mock__prog"><b></b></i></span><span class="form-mock__hint">Drop your CV here, or tap to choose</span><em data-fm-pct>Uploaded</em>
           </div>
           <div class="form-mock__row"><span class="form-mock__k">Notice period</span><span>2 weeks</span></div>
           <div class="form-mock__row"><span class="form-mock__k">Available to start</span><span>3 February</span></div>
           <div class="form-mock__actions"><span class="form-mock__back">Back</span><span class="form-mock__next">Continue</span></div>
+          <p class="form-mock__done"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Application received. Confirmation email sent.</p>
         </div>
       </div>
     </article>
@@ -352,7 +353,7 @@
       </div>
       <div class="panel__vis">
         <span class="panel__tag">Automation · Social</span>
-        <svg class="flow-mock" viewBox="0 0 520 320" aria-hidden="true">
+        <svg class="flow-mock" data-live="flow" viewBox="0 0 520 320" aria-hidden="true">
           <g class="wire"><path d="M120 80h80M300 80h80M440 110v60M380 200h-80M200 200h-80M60 230v20"/></g>
           <g class="node"><rect x="20" y="55" width="100" height="50" rx="9"/><text x="70" y="85">Schedule</text></g>
           <g class="node"><rect x="200" y="55" width="100" height="50" rx="9"/><text x="250" y="85">Fetch posts</text></g>
@@ -360,7 +361,8 @@
           <g class="node"><rect x="380" y="175" width="120" height="50" rx="9"/><text x="440" y="205">Upload media</text></g>
           <g class="node node--on"><rect x="200" y="175" width="100" height="50" rx="9"/><text x="250" y="205">Post to X</text></g>
           <g class="node"><rect x="20" y="175" width="100" height="50" rx="9"/><text x="70" y="205">Log + alert</text></g>
-          <g class="log"><text x="20" y="285">09:00  fetched 3 posts</text><text x="20" y="305">09:01  posted to @account_a · @account_b</text></g>
+          <circle class="flow-mock__packet" cx="70" cy="80" r="6"/>
+          <g class="log"><text x="20" y="285" data-fl-a>09:00  fetched 3 posts</text><text x="20" y="305" data-fl-b>09:01  posted to @account_a · @account_b</text><text x="500" y="285" text-anchor="end" class="log__n" data-fl-n>posts today: 6</text></g>
         </svg>
       </div>
     </article>
@@ -376,7 +378,8 @@
       <div class="panel__vis">
         <span class="panel__tag">AI · Computer vision</span>
         <div class="scan-mock" aria-hidden="true">
-          <svg viewBox="0 0 300 300" class="scan-mock__face">
+          <svg viewBox="0 0 300 300" class="scan-mock__face" data-live="scan">
+            <defs><linearGradient id="scanband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
             <path class="scan-mock__frame" d="M40 80V40h40M220 40h40v40M260 220v40h-40M80 260H40v-40"/>
             <g class="scan-mock__pts">
               <circle cx="150" cy="70" r="2.4"/><circle cx="118" cy="84" r="2.4"/><circle cx="182" cy="84" r="2.4"/><circle cx="100" cy="112" r="2.4"/><circle cx="200" cy="112" r="2.4"/>
@@ -386,12 +389,13 @@
               <circle cx="96" cy="150" r="2.4"/><circle cx="204" cy="150" r="2.4"/><circle cx="104" cy="186" r="2.4"/><circle cx="196" cy="186" r="2.4"/><circle cx="122" cy="220" r="2.4"/><circle cx="178" cy="220" r="2.4"/><circle cx="150" cy="232" r="2.4"/>
             </g>
             <path class="scan-mock__mesh" d="M150 70 118 84 100 112 96 150 104 186 122 220 150 232 178 220 196 186 204 150 200 112 182 84Z M122 128 150 140 178 128 M150 140v20 M138 168h24 M128 192l22 6 22-6"/>
+            <rect class="scan-mock__band" x="40" y="126" width="220" height="48" fill="url(#scanband)"/>
             <line class="scan-mock__line" x1="40" x2="260" y1="150" y2="150"/>
           </svg>
           <ul class="scan-mock__log">
-            <li><span>Liveness</span><b>Passed</b></li>
-            <li><span>Match</span><b>Enrolled member</b></li>
-            <li><span>Attendance</span><b>Checked in 09:02</b></li>
+            <li data-fc-l="0"><span>Liveness</span><b data-fc-v>Passed</b></li>
+            <li data-fc-l="1"><span>Match</span><b data-fc-v>Enrolled member</b></li>
+            <li data-fc-l="2"><span>Attendance</span><b data-fc-v>Checked in 09:02</b></li>
           </ul>
         </div>
       </div>
@@ -401,12 +405,12 @@
 </section>
 
 <!-- =================================== LIVE AUTOMATION (signature) -->
-<section class="auto story" id="automation" data-sc-act="pin" data-sc-span="3">
+<section class="auto story" id="automation" data-sc-act="pin" data-sc-span="4.6">
   <div data-sc-stage class="auto__stage">
     <span class="thread" data-sc-in aria-hidden="true"></span>
     <header class="auto__head">
       <h2 class="sc-display sc-display--md">Watch an automation run.</h2>
-      <p class="sc-body">Scroll to play it. A customer asks a question and the business answers, books and records it without anyone picking up a phone. You approve the replies until you trust it, and anything it can’t answer comes to you. <span class="auto__demo">Demo data · fictional bakery</span></p>
+      <p class="sc-body">Scroll to play it. A customer asks a question and the business answers, books and records it <mark class="hl">without anyone picking up a phone</mark>. You approve the replies until you trust it, and anything it can’t answer comes to you. <span class="auto__demo">Demo data · fictional bakery</span></p>
     </header>
 
     <div class="auto__board">
@@ -435,18 +439,24 @@
       </ol>
 
       <div class="sheet" role="group" aria-label="Leads sheet">
-        <div class="sheet__top"><b>Leads</b><small>Google Sheets</small></div>
+        <div class="sheet__top"><span class="sheet__ico" aria-hidden="true"><i></i></span><b>Crumb Bakery · Leads</b><small>Google Sheets</small></div>
+        <div class="sheet__scroll">
         <table>
-          <thead><tr><th>Name</th><th>Item</th><th>Date</th><th>Status</th></tr></thead>
+          <thead><tr><th class="sheet__rn"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
           <tbody>
-            <tr><td>Tunde</td><td>Cupcakes ×12</td><td>Fri</td><td><span class="st st--ok">Paid</span></td></tr>
-            <tr><td>Grace</td><td>Wedding cake</td><td>Sat</td><td><span class="st st--ok">Paid</span></td></tr>
-            <tr class="sheet__new" data-step="5"><td>Ada</td><td>2-tier birthday</td><td>Sat</td><td><span class="st st--wait" data-auto-st>Quoted</span></td></tr>
+            <tr class="sheet__hd"><td class="sheet__rn">1</td><td>Name</td><td>Order</td><td>Date</td><td>Total</td><td>Status</td></tr>
+            <tr><td class="sheet__rn">2</td><td>Tunde</td><td>Cupcakes ×12</td><td>Fri 19</td><td>$36</td><td><span class="st st--ok">Paid</span></td></tr>
+            <tr><td class="sheet__rn">3</td><td>Grace</td><td>Wedding cake</td><td>Sat 20</td><td>$420</td><td><span class="st st--ok">Paid</span></td></tr>
+            <tr><td class="sheet__rn">4</td><td>Leo</td><td>Cookie box</td><td>Sat 20</td><td>$24</td><td><span class="st st--ok">Paid</span></td></tr>
+            <tr class="sheet__new" data-step="5"><td class="sheet__rn">5</td><td>Ada</td><td>2-tier birthday</td><td>Sat 20</td><td>$85</td><td><span class="st st--wait" data-auto-st>Quoted</span></td></tr>
           </tbody>
         </table>
+        </div>
+        <div class="sheet__tabs" aria-hidden="true"><span class="on">Leads</span><span>Orders</span><span>Calendar</span></div>
         <div class="toast" data-step="6"><span class="toast__dot"></span><div><b>New lead: Ada</b><small>2-tier birthday cake · Saturday</small></div></div>
       </div>
     </div>
+    <span class="auto__dim" aria-hidden="true"></span>
     <p class="auto__end" data-step="7">Answered, booked and logged while the owner was baking.</p>
   </div>
 </section>
@@ -458,7 +468,7 @@
     <div class="concepts__rail" data-sc-pan="0.04">
       <div class="concepts__lead">
         <h2 class="sc-display sc-display--md">Built for different businesses.</h2>
-        <p class="sc-body">Concept screens that show the range: records, stock, reports, stores and bookings. Each one is the kind of system I build to order.</p>
+        <p class="sc-body">Concept screens that show the range: records, stock, reports, stores and bookings. Each one is the kind of system I build to order, and <mark class="hl">each opens as a live demo you can click through</mark>.</p>
       </div>
 
       <article class="cx cx--db">
@@ -482,7 +492,7 @@
             </div>
           </div>
         </div>
-        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Members database for a gym</h3><p>Plans and renewals in one place. Members who haven’t visited in 30 days get a friendly message automatically.</p></footer>
+        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Members database for a gym</h3><p>Plans and renewals in one place. Members who haven’t visited in 30 days get a friendly message automatically.</p><a class="cx__live" href="demos/ironhouse/" target="_blank" rel="noopener">Open live demo<span class="sr"> of the members database for a gym (opens a new tab)</span> <svg class="ico ico--sm" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
       </article>
 
       <article class="cx cx--inv">
@@ -499,7 +509,7 @@
             </ul>
           </div>
         </div>
-        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Stock control for a pharmacy</h3><p>Live stock levels and one-tap reorders, with a low-stock alert sent to the owner’s phone.</p></footer>
+        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Stock control for a pharmacy</h3><p>Live stock levels and one-tap reorders, with a low-stock alert sent to the owner’s phone.</p><a class="cx__live" href="demos/stockroom/" target="_blank" rel="noopener">Open live demo<span class="sr"> of the stock control for a pharmacy (opens a new tab)</span> <svg class="ico ico--sm" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
       </article>
 
       <article class="cx cx--rep">
@@ -532,7 +542,7 @@
             </div>
           </div>
         </div>
-        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Analytics report for a café chain</h3><p>The numbers an owner needs, pulled from the till and sent as a summary every Monday.</p></footer>
+        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Analytics report for a café chain</h3><p>The numbers an owner needs, pulled from the till and sent as a summary every Monday.</p><a class="cx__live" href="demos/northwind/" target="_blank" rel="noopener">Open live demo<span class="sr"> of the analytics report for a café chain (opens a new tab)</span> <svg class="ico ico--sm" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
       </article>
 
       <article class="cx cx--shop">
@@ -554,7 +564,7 @@
             </div>
           </div>
         </div>
-        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Online store for a coffee roaster</h3><p>Product options, subscriptions and checkout, with stock synced to the roastery.</p></footer>
+        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Online store for a coffee roaster</h3><p>Product options, subscriptions and checkout, with stock synced to the roastery.</p><a class="cx__live" href="demos/hearth/" target="_blank" rel="noopener">Open live demo<span class="sr"> of the online store for a coffee roaster (opens a new tab)</span> <svg class="ico ico--sm" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
       </article>
 
       <article class="cx cx--book">
@@ -570,7 +580,7 @@
             </div>
           </div>
         </div>
-        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Booking site for a salon</h3><p>Clients pick a service and a free slot; the calendar, reminders and deposits run themselves.</p></footer>
+        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Booking site for a salon</h3><p>Clients pick a service and a free slot; the calendar, reminders and deposits run themselves.</p><a class="cx__live" href="demos/studio-lumen/" target="_blank" rel="noopener">Open live demo<span class="sr"> of the booking site for a salon (opens a new tab)</span> <svg class="ico ico--sm" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
       </article>
 
       <article class="cx cx--ev">
@@ -586,7 +596,7 @@
             <div class="ev__strip"><i></i><i></i><i></i><i></i></div>
           </div>
         </div>
-        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Event planner website</h3><p>A date checker that answers “are you free?” instantly and turns it into an enquiry.</p></footer>
+        <footer class="cx__cap"><span class="cx__tag">Concept</span><h3>Event planner website</h3><p>A date checker that answers “are you free?” instantly and turns it into an enquiry.</p><a class="cx__live" href="demos/brenda-events/" target="_blank" rel="noopener">Open live demo<span class="sr"> of the event planner website (opens a new tab)</span> <svg class="ico ico--sm" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
       </article>
 
     </div>
@@ -599,7 +609,7 @@
   <div class="sc-wrap video__grid">
     <div class="video__copy" data-sc-in data-sc-stagger="70">
       <h2 class="sc-display sc-display--md">I also edit short-form video.</h2>
-      <p class="sc-body">Since 2022, in DaVinci Resolve, CapCut and After Effects. Titles, transitions, montage and sound, cut so people keep watching.</p>
+      <p class="sc-body">Since 2022, in DaVinci Resolve, CapCut and After Effects. Titles, transitions, montage and sound, <mark class="hl">cut so people keep watching</mark>.</p>
     </div>
     <div class="video__player">
       <div class="phone phone--lg">
@@ -623,13 +633,14 @@
       </div>
       <p class="video__note" data-video-note>Music is licensed. Tap for sound.</p>
     </div>
+    <div class="reels__wrap"><p class="reels__h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>Pick a reel to watch <span>5 reels · tap one</span></p>
     <ol class="reels" role="list" data-sc-in data-sc-stagger="60">
-      <li><button type="button" class="reel is-on" data-reel="1" aria-pressed="true"><b>2026 Moments recap</b><span>Photo-collage title, frame transitions · 40s</span></button></li>
-      <li><button type="button" class="reel" data-reel="2" aria-pressed="false"><b>Grid collage montage</b><span>Grid build, sunset montage · 27s</span></button></li>
-      <li><button type="button" class="reel" data-reel="3" aria-pressed="false"><b>New Year recap</b><span>Animated year-number transition · 22s</span></button></li>
-      <li><button type="button" class="reel" data-reel="4" aria-pressed="false"><b>Vacation recap</b><span>Slice-strip title reveal, coastal montage · 20s</span></button></li>
-      <li><button type="button" class="reel" data-reel="5" aria-pressed="false"><b>Year recap</b><span>Split-panel title, goodbye montage · 14s</span></button></li>
-    </ol>
+      <li><button type="button" class="reel is-on" data-reel="1" aria-pressed="true"><span class="reel__th"><img src="assets/reels/reel-1-th.webp" alt="" width="96" height="171" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i></span><span class="reel__t"><b>2026 Moments recap</b><span>Photo-collage title, frame transitions · 40s</span></span><em class="reel__now" aria-hidden="true"><i></i><i></i><i></i>Now playing</em><em class="reel__go" aria-hidden="true">Watch</em></button></li>
+      <li><button type="button" class="reel" data-reel="2" aria-pressed="false"><span class="reel__th"><img src="assets/reels/reel-2-th.webp" alt="" width="96" height="171" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i></span><span class="reel__t"><b>Grid collage montage</b><span>Grid build, sunset montage · 27s</span></span><em class="reel__now" aria-hidden="true"><i></i><i></i><i></i>Now playing</em><em class="reel__go" aria-hidden="true">Watch</em></button></li>
+      <li><button type="button" class="reel" data-reel="3" aria-pressed="false"><span class="reel__th"><img src="assets/reels/reel-3-th.webp" alt="" width="96" height="171" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i></span><span class="reel__t"><b>New Year recap</b><span>Animated year-number transition · 22s</span></span><em class="reel__now" aria-hidden="true"><i></i><i></i><i></i>Now playing</em><em class="reel__go" aria-hidden="true">Watch</em></button></li>
+      <li><button type="button" class="reel" data-reel="4" aria-pressed="false"><span class="reel__th"><img src="assets/reels/reel-4-th.webp" alt="" width="96" height="171" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i></span><span class="reel__t"><b>Vacation recap</b><span>Slice-strip title reveal, coastal montage · 20s</span></span><em class="reel__now" aria-hidden="true"><i></i><i></i><i></i>Now playing</em><em class="reel__go" aria-hidden="true">Watch</em></button></li>
+      <li><button type="button" class="reel" data-reel="5" aria-pressed="false"><span class="reel__th"><img src="assets/reels/reel-5-th.webp" alt="" width="96" height="171" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i></span><span class="reel__t"><b>Year recap</b><span>Split-panel title, goodbye montage · 14s</span></span><em class="reel__now" aria-hidden="true"><i></i><i></i><i></i>Now playing</em><em class="reel__go" aria-hidden="true">Watch</em></button></li>
+    </ol></div>
   </div>
 </section>
 
@@ -642,7 +653,7 @@
     <ol class="process__steps" data-sc-in data-sc-stagger="80">
       <li><b>Discovery</b><p>You DM me the problem. I look at how your business runs today and where time or money leaks out.</p></li>
       <li><b>Analysis</b><p>We pick the one bottleneck worth fixing first.</p></li>
-      <li><b>Solution design</b><p>A plan and a fixed price, in writing, before any code.</p></li>
+      <li><b>Solution design</b><p>A plan and a <mark class="hl">fixed price, in writing</mark>, before any code.</p></li>
       <li><b>Build the first version</b><p>The smallest thing that fixes the problem, live quickly.</p></li>
       <li><b>Automate and add AI</b><p>Once it works, I make it run itself.</p></li>
     </ol>
@@ -676,7 +687,7 @@
     <div class="close__inner">
       <h2 class="close__h" data-sc-cue="0.02" data-sc-kinetic="words">Got a job that eats your week? Let’s build the fix.</h2>
       <div class="close__actions" data-sc-cue="0.04" data-sc-rise="0">
-        <p class="close__lead">Send me a DM on the app you already use. Tell me the job, and you get a fixed price back.</p>
+        <p class="close__lead">Send me a DM on the app you already use. Tell me the job, and <mark class="hl">you get a fixed price back</mark>.</p>
         <ul class="dm" aria-label="Send me a DM">
           <li><a class="btn btn--primary btn--lg btn--dm" href="https://ig.me/m/bigvalbuilds" target="_blank" rel="noopener" data-sc-magnet="0.2"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a></li>
           <li><a class="btn btn--ghost btn--lg btn--dm" href="https://www.tiktok.com/@bigvalbuilds" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></li>
@@ -722,7 +733,7 @@
     <span>Quick answers</span>
   </button>
   <div class="ask__panel" id="ask-panel" hidden>
-    <p class="ask__hi">Hi, I’m Val’s helper. Pick a question:</p>
+    <div class="ask__head"><p class="ask__hi">Hi, I’m Val’s helper. Pick a question:</p><button type="button" class="ask__x" data-ask-close aria-label="Close quick answers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="ask__qs">
       <button type="button" data-q="0">What do you build?</button>
       <button type="button" data-q="1">How much does it cost?</button>
